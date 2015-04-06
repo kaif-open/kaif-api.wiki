@@ -22,8 +22,8 @@
    * 開發者先去 [開發者應用程式](https://kaif.io/developer/client-app) 申請一個 app，填好 `callbackUri`
    * 在 app 登入鈕按下時，導到 kaif 授權網址 `https://kaif.io/oauth/authorize`，並且包含必要參數
    * 用戶授權成功後，kaif 授權網站會回傳 `授權狀 (authorization_code)` 到你指定的 `redirect_uri`，你的 app 要能收網址的 redirect
-   * app 收到授權狀後，在背後打一個 http POST 到 token 網址 `https://kaif.io/oauth/access-token`，包含剛才的授權狀
-   * POST token 網址成功的話，會回傳 `access_token`，這個 token 可以用來呼叫 kaif Open AI (token 要存在你的 app 裡)
+   * app 收到授權狀後，在背後打一個 http POST 到 token 網址 `https://kaif.io/oauth/access-token`，並包含剛才的授權狀
+   * POST token 網址成功的話，會回傳 `access_token`，這個 token 可以用來呼叫 kaif Open API (token 要存在你的 app 裡)
 
 ### OAuth2 授權步驟
 
@@ -111,5 +111,4 @@ curl -H 'Authorization: Bearer --YOUR-ACCESS-TOKEN--' \
  * `errors` 裡一定是個 array，其內部物件的 `title` 是錯誤訊息，`status` 則是 http status code
  * 下錯參數一般都是回應 status:400，跟權限有關的錯誤是 status:401 或 403。server 本身有問題則是 status:500
  * 依照 OAuth2 的規範，呼叫 API 時與授權有關的錯誤，會列在 response header 的 `WWW-Authenticate` 裡
- 
  * **注意** 不是所有的錯誤都能夠好好的以 json `errors` 回傳，某些錯誤可能沒有內容，或是內容不是 json，錯誤訊息僅供除錯時參考。如果你要 parse 錯誤時的結果，請注意格式不會都是正確的。
