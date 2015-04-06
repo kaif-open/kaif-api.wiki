@@ -95,7 +95,7 @@ curl -H 'Authorization: Bearer --YOUR-ACCESS-TOKEN--' \
 
 #### API 錯誤格式
 
- * 呼叫 API 出錯時，會用 `errors` array 包覆，如下：
+ * 呼叫 API 出錯時， **一般情況下** 會用 `errors` array 包覆，如下：
 
 ```
 {
@@ -112,3 +112,4 @@ curl -H 'Authorization: Bearer --YOUR-ACCESS-TOKEN--' \
  * 下錯參數一般都是回應 status:400，跟權限有關的錯誤是 status:401 或 403。server 本身有問題則是 status:500
  * 依照 OAuth2 的規範，呼叫 API 時與授權有關的錯誤，會列在 response header 的 `WWW-Authenticate` 裡
  
+ * **注意** 不是所有的錯誤都能夠好好的以 json `errors` 回傳，某些錯誤可能沒有內容，或是內容不是 json，錯誤訊息僅供除錯時參考。如果你要 parse 錯誤時的結果，請注意格式不會都是正確的。
