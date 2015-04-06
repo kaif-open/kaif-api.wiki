@@ -7,3 +7,46 @@
  * OAuth2 所有 scope=`public user feed article debate vote`
  * `client_id` 與 `client_secret` 可在 [開發者應用程式](https://kaif.io/developer/client-app) 申請與查詢
  * 一個簡單測試用的 API 網址 (GET) `https://kaif.io/v1/echo/current-time`
+
+### OAuth2 授權步驟
+
+ * 請參照 [kaif OAuth2 授權] 的說明
+
+### API 慣例
+
+ * 透過 `https://kaif.io/v1/...` 存取，注意安全網址 `https`
+ * 取得資料用 http `GET`，新增資料用 `PUT`，修改則是用 `POST`
+ * `Content-Type` 一律是 `application/json
+
+#### API 回應格式
+ 
+ * API 回傳都會用物件包覆，放在 `data` 欄位裡，如下：
+
+```
+{
+   "data": {
+      "username": "demouser",
+      "createTime": "2015-03-01T14:33:20Z"
+   }
+}
+```
+
+ * 如上例所示，時間欄位通常名稱結為是 `Time` 或是 `Date`，以字串方式呈現，格式一律為 ISO8601，UTC 時區
+
+#### API 錯誤格式
+
+ * 呼叫 API 出錯時，會用 `errors` array 包覆，如下：
+
+```
+{
+   "errors": [
+      {
+         "status": 400,
+         "title": "missing parameter"
+      }
+   ]
+}
+```
+
+ * `errors` 裡一定是個 array，其內部物件的 `title` 是錯誤訊息，`status` 則是 http status code
+ * 下錯參數一般都是回應 status:400，跟權限有關的錯誤是 status:401 或 403。server 本身有問題則是 status:500
