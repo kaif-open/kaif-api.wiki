@@ -29,7 +29,7 @@ curl -H 'Authorization: Bearer --YOUR-ACCESS-TOKEN--' \
      -XGET 'https://kaif.io/v1/user/basic?renderMode=HTML'
 ```
 
- * 以下是 `POST` 的範例 (echo 你的輸入
+ * 以下是 `POST` 的範例 (echo 你的輸入)
 
 ```
 curl -H 'Authorization: Bearer --YOUR-ACCESS-TOKEN--' \
