@@ -50,7 +50,7 @@ curl -H 'Authorization: Bearer --YOUR-ACCESS-TOKEN--' \
 # 回傳的結果:
 
 {
-  "data":"Hello world!"
+  "data": "Hello world!"
 }
 
 ```
