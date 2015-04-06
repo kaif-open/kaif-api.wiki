@@ -27,6 +27,16 @@
 curl -H 'Authorization: Bearer --YOUR-ACCESS-TOKEN--' \
      -H 'Content-Type: application/json;charset=UTF-8' \
      -XGET 'https://kaif.io/v1/user/basic?renderMode=HTML'
+
+# 回傳的結果:
+
+{
+  "data" : {
+    "username" : "KaifLover",
+    "description" : "<p>kaif <strong>很棒的</strong></p>",
+    "createTime" : "2015-02-15T07:21:43Z"
+  }
+}
 ```
 
  * 以下是 `POST` 的範例 (echo 你的輸入)
@@ -36,6 +46,13 @@ curl -H 'Authorization: Bearer --YOUR-ACCESS-TOKEN--' \
      -H 'Content-Type: application/json;charset=UTF-8' \
      -XPOST 'https://kaif.io/v1/echo/message' \
      -d '{"message":"Hello world!"}'
+
+# 回傳的結果:
+
+{
+  "data":"Hello world!"
+}
+
 ```
 
 #### API 回應格式
