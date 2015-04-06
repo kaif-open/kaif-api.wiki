@@ -49,7 +49,7 @@
 ```
 curl -H 'Authorization: Bearer --YOUR-ACCESS-TOKEN--' \
      -H 'Content-Type: application/json;charset=UTF-8' \
-     -XGET 'https://kaif.io/v1/user/basic?renderMode=HTML'
+     -XGET 'https://kaif.io/v1/user/basic'
 
 # 回傳的結果:
 
