@@ -32,8 +32,8 @@
 ### API 呼叫說明
 
  * [API 文件](https://kaif.io/sdoc.jsp)
- * 每項功能都有限定的 OAuth2 `scope`，例如操作文章相關的功能就需要 `article` 這個 scope。
- * 注意即使查詢的內容是公開的 (例如 kaif 首頁的熱門文章列表)，也需要授權 `scope`。公開的內容通常被歸類在 `public` 這個 `scope`。
+ * 每項功能都有限定的 OAuth2 `scope`，例如操作文章相關的功能就需要 `article` scope。
+ * 注意即使查詢的內容是公開的 (例如 kaif 首頁的熱門文章列表)，也需要授權 `scope`。公開的內容通常被歸類在 `public` scope。
 
 #### API 慣例
 
@@ -41,6 +41,7 @@
  * 取得資料用 http `GET`，新增資料用 `PUT`，修改則是用 `POST`
  * `Content-Type` 一律是 `application/json`
  * 除非有例外說明，`PUT` 與 `POST` 的上傳資料一律在 body 放 json
+ * 出現在網址的變數名，例如 path, parameter 單字都是用 `-` 隔開，而出現 json 欄位的，變數名都是 camelCase。
 
 #### API 呼叫範例
 
@@ -56,7 +57,7 @@ curl -H 'Authorization: Bearer --YOUR-ACCESS-TOKEN--' \
 {
   "data" : {
     "username" : "KaifLover",
-    "description" : "<p>kaif <strong>很棒的</strong></p>",
+    "description" : "kaif **很棒的**",
     "createTime" : "2015-02-15T07:21:43Z"
   }
 }
