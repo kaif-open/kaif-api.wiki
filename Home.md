@@ -74,7 +74,7 @@ curl -H 'Authorization: Bearer --YOUR-ACCESS-TOKEN--' \
 }
 ```
 
- * 如上例所示，時間欄位通常名稱結為是 `Time` 或是 `Date`，以字串方式呈現，格式一律為 ISO8601，UTC 時區
+ * 如上例所示，時間欄位通常名稱結尾是 `Time` 或是 `Date`，以字串方式呈現，格式一律為 ISO8601，UTC 時區
 
 #### API 錯誤格式
 
@@ -93,3 +93,5 @@ curl -H 'Authorization: Bearer --YOUR-ACCESS-TOKEN--' \
 
  * `errors` 裡一定是個 array，其內部物件的 `title` 是錯誤訊息，`status` 則是 http status code
  * 下錯參數一般都是回應 status:400，跟權限有關的錯誤是 status:401 或 403。server 本身有問題則是 status:500
+ * 依照 OAuth2 的規範，呼叫 API 時與授權有關的錯誤，會列在 response header 的 `WWW-Authenticate` 裡
+ 
