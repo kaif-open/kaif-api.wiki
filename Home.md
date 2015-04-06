@@ -8,9 +8,26 @@
  * `client_id` 與 `client_secret` 可在 [開發者應用程式](https://kaif.io/developer/client-app) 申請與查詢
  * 一個簡單測試用的 API 網址 (GET) `https://kaif.io/v1/echo/current-time`
 
+### kaif API 串接流程
+
+ * 從使用者的角度
+   * 用戶打開你的 app
+   * 點擊你 app 上的 登入鈕
+   * app 開啟網頁到 kaif 授權網頁
+   * 用戶確認權限無誤後，按下 kaif 網頁的授權鈕
+   * kaif 網站彈回你的 app
+   * 用戶可以開始使用 kaif API 提供的相關功能
+
+ * 從開發者的角度
+   * 先去 [開發者應用程式](https://kaif.io/developer/client-app) 申請一個 app，填好 `callbackUri`
+   * 在 app 登入鈕按下時，導到 kaif 授權網址 `https://kaif.io/oauth/authorize`，並且包含必要參數
+   * 用戶授權成功後，kaif 授權網站會回傳 `授權狀 (authorization_code)` 到你指定的 `redirect_uri`，你的 app 要能收網址的 redirect
+   * app 收到授權狀後，在背後打一個 http POST 到 token 網址 `https://kaif.io/oauth/access-token`，包含剛才的授權狀
+   * POST token 網址成功的話，會回傳 `access_token`，這個 token 可以用來呼叫 kaif Open AI (token 要存在你的 app 裡)
+
 ### OAuth2 授權步驟
 
- * 請參照 [kaif OAuth2 授權] 的說明
+ * 上面的開發者角度就是 OAuth2 授權的流程，請務必參照 [kaif OAuth2 授權](kaif OAuth2) 的說明，一步步執行。
 
 ### API 呼叫說明
 
