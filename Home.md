@@ -4,7 +4,7 @@
  
  * OAuth2 授權網址 `https://kaif.io/oauth/authorize`
  * OAuth2 token 網址 `https://kaif.io/oauth/access-token`
- * OAuth2 所有 scope=`public user feed article debate vote`
+ * OAuth2 所有的 scope=`public user feed article debate vote`
  * `client_id` 與 `client_secret` 可在 [開發者應用程式](https://kaif.io/developer/client-app) 申請與查詢
  * 一個簡單測試用的 API 網址 (GET) `https://kaif.io/v1/echo/current-time`
 
@@ -16,7 +16,27 @@
 
  * 透過 `https://kaif.io/v1/...` 存取，注意安全網址 `https`
  * 取得資料用 http `GET`，新增資料用 `PUT`，修改則是用 `POST`
- * `Content-Type` 一律是 `application/json
+ * `Content-Type` 一律是 `application/json`
+ * 除非有例外說明，`PUT` 與 `POST` 的上傳資料一律在 body 放 json
+
+#### API 呼叫範例
+
+ * 以下是取得自己的個人資料的範例 (`GET`)，注意 OAuth2 定義的 header `Authorization: Bearer ...` 一定要正確
+
+```
+curl -H 'Authorization: Bearer --YOUR-ACCESS-TOKEN--' \
+     -H 'Content-Type: application/json;charset=UTF-8' \
+     -XGET 'https://kaif.io/v1/user/basic?renderMode=HTML'
+```
+
+ * 以下是 `POST` 的範例 (echo 你的輸入
+
+```
+curl -H 'Authorization: Bearer --YOUR-ACCESS-TOKEN--' \
+     -H 'Content-Type: application/json;charset=UTF-8' \
+     -XPOST 'https://kaif.io/v1/echo/message' \
+     -d '{"message":"Hello world!"}'
+```
 
 #### API 回應格式
  
@@ -25,7 +45,7 @@
 ```
 {
    "data": {
-      "username": "demouser",
+      "username": "DemoUser",
       "createTime": "2015-03-01T14:33:20Z"
    }
 }
