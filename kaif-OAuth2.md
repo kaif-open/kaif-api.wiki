@@ -89,7 +89,7 @@ curl -XPOST 'https://kaif.io/oauth/access-token' \
 
 ### 使用 access token 呼叫 kaif API
 
-取得 access token 後，在 http header 加上 `Authorziation: Bear ...` 便可呼叫 kaif API，下面為一個 POST 到 `/v1/echo/message` 的範例：
+取得 access token 後，在 http header 加上 `Authorization: Bear ...` 便可呼叫 kaif API，下面為一個 POST 到 `/v1/echo/message` 的範例：
 
 
 ```
