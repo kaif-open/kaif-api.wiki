@@ -19,7 +19,7 @@
    * 用戶可以開始使用 kaif API 提供的相關功能
 
  * 從開發者的角度
-   * 開發者先去 [開發者應用程式](https://kaif.io/developer/client-app) 申請一個 app，填好 `callbackUri`
+   * 開發者先去 [開發者應用程式](https://kaif.io/developer/client-app) 申請一個 app，填好 `callback_uri`
    * 在 app 登入鈕按下時，導到 kaif 授權網址 `https://kaif.io/oauth/authorize`，並且包含必要參數
    * 用戶授權成功後，kaif 授權網站會回傳 `授權狀 (authorization_code)` 到你指定的 `redirect_uri`，你的 app 要能收網址的 redirect
    * app 收到授權狀後，在背後打一個 http POST 到 token 網址 `https://kaif.io/oauth/access-token`，並包含剛才的授權狀
