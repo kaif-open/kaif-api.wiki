@@ -29,6 +29,12 @@ GET https://kaif.io/oauth/authorize
 
 > 注意: kaif 授權網頁需要新版的瀏覽器才能正常運作，官方建議不要使用 mobile 的 webview 來開啟授權網頁，因為大部份的 webview 功能都殘缺不全，尤其是 android。
 
+下面是一個範例，假設 redirect_uri 是 `https://example.com/callback` 並且要求所有的權限：
+
+```
+https://kaif.io/oauth/authorize?client_id=b2cabbaedc6a45ae&scope=user%20feed%20public%20article%20debate%20vote&response_type=code&state=abcdefhijklm&redirect_uri=https%3A%2F%2Fexample.com%2Fcallback
+```
+
 #### 2. kaif 導回你的 redirect_uri 網址
 
 如果用戶同意授權給你，kaif 會導回你剛才傳過來的 `redirect_uri`，並且附上二個參數：
@@ -56,7 +62,16 @@ POST https://kaif.io/oauth/access-token
 | `client_secret` | string        | 必填，請查詢你註冊的應用程式裡的值
 | `code`          | string        | 必填，請填上一步取得的授權狀
 | `redirect_uri`  | string        | 必填，這是你第一步驟傳的值，再重新傳一次，要一模一樣
-| `grant_type`    | string        | 必填，其值只能是 `authroization_code`
+| `grant_type`    | string        | 必填，其值只能是 `authorization_code`
+
+下面是一個完整的範列：
+
+```
+curl -H 'Content-Type: www-url-form-encoded'
+     -XPOST 'https://kaif.io/oauth/access-token'
+     -d 'client-id='
+
+```
 
 如果一切正常，你會收到一個 json 結果：
 
