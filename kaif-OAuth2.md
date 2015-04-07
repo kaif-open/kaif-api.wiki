@@ -4,7 +4,7 @@ OAuth2 是標準的 API 授權的協定，如果你不熟悉 OAuth，建議你�
 
 在開始進行前，請開發者先到 [開發者應用程式](https://kaif.io/developer/client-app) 先註冊一個應用程式。每個註冊的應用程式都有一對 `client_id` 和 `client_secret`，請勿洩露 `client_secret` 值給別人。
 
-在申請應用程式時，有一個欄位是 `callbackUri`，這個是用來驗證隨後流程中的 `redirect_uri` 的值，簡單來說就是 `redirect_uri` 的前半段必須與 callbackUrl 相同。更詳細的規則請見 [callbackUri 與 redirect_uri 驗證規則][2]
+在申請應用程式時，有一個欄位是 `callback_uri`，這個是用來驗證隨後流程中的 `redirect_uri` 的值，簡單來說就是 `redirect_uri` 的前半段必須與 callbackUrl 相同。更詳細的規則請見 [callback_uri 與 redirect_uri 驗證規則][2]
 
 
 ### Access token 取得步驟
@@ -25,7 +25,7 @@ GET https://kaif.io/oauth/authorize
 | `response_type` | string        | 必填，值只能是 `code`
 | `scope`         | string        | 必填，權限都是小寫，以空白隔開，請見 [scope 權限說明][1]
 | `state`         | string        | 必填，一個亂數產生的字串，再授權完後會原封不動傳回給應用程式。應用程式必須比對 `state` 值是否完全一樣
-| `redirect_uri`  | string        | 必填，授權完後，kaif 會導回這個網址，此網址的開頭必須與 `callbackUri` 一致
+| `redirect_uri`  | string        | 必填，授權完後，kaif 會導回這個網址，此網址的開頭必須與 `callback_uri` 一致
 
 > 注意: kaif 授權網頁需要新版的瀏覽器才能正常運作，官方建議不要使用 mobile 的 webview 來開啟授權網頁，因為大部份的 webview 功能都殘缺不全，尤其是 android。
 
@@ -105,15 +105,15 @@ kaif 目前的 API 權限分為六個大項，如下：
 
 注意 kaif 的所有 API 都需要一個權限，即使該資料是公開的。所以不管如何，第一步授權時，你最少要填一個 scope，例如 `public`。如果要全部的權限就是 `public feed article vote user debate` 這個字串。
 
-### callbackUri 與 redirect_uri 驗證規則
+### callback_uri 與 redirect_uri 驗證規則
 
-在你建立的應用程式中，有個欄位 `callbackUri` 必須填寫，它是用來驗證在授權過程中的 `redirect_uri`。驗證規則很簡單：
+在你建立的應用程式中，有個欄位 `callback_uri` 必須填寫，它是用來驗證在授權過程中的 `redirect_uri`。驗證規則很簡單：
 
-* `callbackUri` 不能包含 kaif 這個單字
+* `callback_uri` 不能包含 kaif 這個單字
 * 在授權過程中，兩個步驟都需傳 `redirect_uri` 這個參數，這兩次傳送的值都要一樣
-* `redirect_uri` 的開頭必須與 `callbackUri` 相同
+* `redirect_uri` 的開頭必須與 `callback_uri` 相同
 
-比方說你的填為 `callbackUri`：`https://myapp.com/callback`，那麼你的 `redirect_uri` 可以是
+比方說你的填為 `callback_uri`：`https://myapp.com/callback`，那麼你的 `redirect_uri` 可以是
 
 | redirect_uri    | 可行嗎？
 | --------------- | --------------
@@ -125,7 +125,7 @@ kaif 目前的 API 權限分為六個大項，如下：
 
 上面是網站的例子，如果是 mobile app (android or iOS)，你的 scheme 可能不是 http(s)，像是下面的組合也可以：
 
-| callbackUri              | redirect_uri                   
+| callback_uri              | redirect_uri                   
 | ------------------------ | --------------------------------
 | `oauthkf://kf-reader`    | `oauthkf://kf-reader/xyz`
 | `myapp://abcd/def`       | `myapp://abcd/def/`
