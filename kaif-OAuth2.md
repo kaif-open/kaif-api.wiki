@@ -2,8 +2,9 @@
 
 OAuth2 是標準的 API 授權的協定，如果你不熟悉 OAuth，建議你先讀一下[Yu-Cheng Chuang的 OAuth2 簡介](http://blog.yorkxin.org/posts/2013/09/30/oauth2-1-introduction)。
 
-在開始進行前，請開發者先到 [開發者應用程式](https://kaif.io/developer/client-app) 先註冊一個應用程式。每個註冊的應用程式都有一對 `client_id` 和 `client_secret`。 請勿洩露 `client_secret` 值給別人。
+在開始進行前，請開發者先到 [開發者應用程式](https://kaif.io/developer/client-app) 先註冊一個應用程式。每個註冊的應用程式都有一對 `client_id` 和 `client_secret`，請勿洩露 `client_secret` 值給別人。
 
+在申請應用程式時，有一個欄位是 `callbackUri`，這個是用來驗證隨後流程中的 `redirect_uri` 的值，簡單來說就是 `redirect_uri` 的前半段必須與 callbackUrl 相同。更詳細的規則請見 [callbackUri 與 redirect_uri 驗證規則](#callbackUri 與 redirect_uri 驗證規則)
 ### Access token 取得步驟
 
 目前 kaif 僅支援透過授權狀 (authorization_code) 的方式取得 access token。授權狀流程適用於 mobile app，以及網頁應用程式 (需要 server，純 js 不行)。取得 access token 之後，就可以開始呼叫 API。
@@ -29,3 +30,7 @@ GET https://kaif.io/oauth/authorize
 
 > 注意: kaif 授權網頁需要新版的瀏覽器才能正常運作，官方建議不要使用 mobile 的 webview 來開啟授權網頁，因為大部份的 webview 功能都殘缺不全，尤其是 android。
 
+
+### callbackUri 與 redirect_uri 驗證規則
+
+ 
