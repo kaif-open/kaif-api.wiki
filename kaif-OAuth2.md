@@ -44,7 +44,7 @@ https://kaif.io/oauth/authorize?client_id=b2cabbaedc6a45ae&scope=user%20feed%20p
 | `code`          | string        | 授權狀，稍後你可以用此 code 交換 access token
 | `state`         | string        | 第一步你傳過來的 state 值，你必須驗證該值是否與你傳出的一樣，如果不一樣表示被攻擊，你要中斷授權的流程
 
-kaif 傳回的 `code` 可能很長，請不要截斷。
+kaif 傳回的 `code` 可能很長，請不要截斷。另外，授權狀的有效期間很短，請收到後馬上交換 access token，不然很快就不能換了。
 
 #### 3. 使用 code 交換 access token
 
