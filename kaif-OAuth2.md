@@ -62,7 +62,7 @@ POST https://kaif.io/oauth/access-token
 
 ```
 {
-  "tokenType": "Bearer"
+  "token_type": "Bearer"
   "access_token": ".......",
   "scope": ".....",
 }
@@ -90,8 +90,43 @@ curl -H 'Authorization: Bearer 請填收到的access_token' \
 
 ### scope 權限說明
 
- 
+kaif 目前的 API 權限分為六個大項，如下：
+
+| scope 名        | 說明
+| --------------- | --------------
+| `public`        | 取得 kaif 網頁上公開的資料，例如熱門文章、討論等等
+| `feed`          | 取得用戶個人的新消息
+| `article`       | 發文的權限
+| `vote`          | 投票的權限
+| `user`          | 取得用戶個人資料
+| `debate`        | 參與討論的權限
+
+注意 kaif 的所有 API 都需要一個權限，即使該資料是公開的。所以不管如何，第一步授權時，你最少要填一個 scope，例如 `public`。如果要全部的權限就是 `public feed article vote user debate` 這個字串。
+
 ### callbackUri 與 redirect_uri 驗證規則
+
+在你建立的應用程式中，有個欄位 `callbackUri` 必須填寫，它是用來驗證在授權過程中的 `redirect_uri`。驗證規則很簡單：
+
+* `redirect_uri` 的開頭必須與 `callbackUri` 相同
+* `callbackUri` 不能包含 kaif 這個單字
+
+比方說你的填為 `callbackUri`：`https://myapp.com/callback`，那麼你的 `redirect_uri` 可以是
+
+| redirect_uri    | 可行嗎？
+| --------------- | --------------
+| `https://myapp.com/callback`        | 可以
+| `https://myapp.com/callback/`        | 可以
+| `https://myapp.com/callback/foo`        | 可以
+| `http://myapp.com/callback`        | 不行 (不是 https)
+| `https://myapp.com/foo`        | 不行 (結尾不同)
+
+上面是網站的例子，如果是 mobile app (android or iOS)，你的 scheme 可能不是 http(s)，像是下面的組合也可以：
+
+| callbackUri              | redirect_uri                   
+| ------------------------ | --------------------------------
+| `oauthkf://kf-reader`    | `oauthkf://kf-reader/xyz
+| `myapp://abcd/def`       | `myapp://abcd/def/
+
 
 [1]: #scope-權限說明
 [2]: #callbackuri-與-redirect_uri-驗證規則
