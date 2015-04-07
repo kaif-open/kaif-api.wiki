@@ -107,8 +107,9 @@ kaif 目前的 API 權限分為六個大項，如下：
 
 在你建立的應用程式中，有個欄位 `callbackUri` 必須填寫，它是用來驗證在授權過程中的 `redirect_uri`。驗證規則很簡單：
 
-* `redirect_uri` 的開頭必須與 `callbackUri` 相同
 * `callbackUri` 不能包含 kaif 這個單字
+* 在授權過程中，兩個步驟都需傳 `redirect_uri` 這個參數，這兩次傳送的值都要一樣
+* `redirect_uri` 的開頭必須與 `callbackUri` 相同
 
 比方說你的填為 `callbackUri`：`https://myapp.com/callback`，那麼你的 `redirect_uri` 可以是
 
@@ -124,8 +125,8 @@ kaif 目前的 API 權限分為六個大項，如下：
 
 | callbackUri              | redirect_uri                   
 | ------------------------ | --------------------------------
-| `oauthkf://kf-reader`    | `oauthkf://kf-reader/xyz
-| `myapp://abcd/def`       | `myapp://abcd/def/
+| `oauthkf://kf-reader`    | `oauthkf://kf-reader/xyz`
+| `myapp://abcd/def`       | `myapp://abcd/def/`
 
 
 [1]: #scope-權限說明
