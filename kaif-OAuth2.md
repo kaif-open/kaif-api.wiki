@@ -6,13 +6,17 @@ OAuth2 是標準的 API 授權的協定，如果你不熟悉 OAuth，建議你�
 
 ### Access token 取得步驟
 
-目前 kaif 僅支援透過授權狀 (authorization_code) 的方式取得 access token。授權狀流程適用於 mobile app，以及網頁應用程式 (需要 server，純 js 不行)。取得 access token 之後，就可以開始呼叫。
+目前 kaif 僅支援透過授權狀 (authorization_code) 的方式取得 access token。授權狀流程適用於 mobile app，以及網頁應用程式 (需要 server，純 js 不行)。取得 access token 之後，就可以開始呼叫 API。
 
 1. 先將用戶導入 kaif 授權網頁
 
 ```
 GET https://kaif.io/oauth/authorize
 ```
+
+| aa | aa |
+| -- | -- |
+| aa | aa |
 
 參數
 
