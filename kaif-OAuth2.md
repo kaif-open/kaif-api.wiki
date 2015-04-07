@@ -88,6 +88,8 @@ curl -H 'Authorization: Bearer 請填收到的access_token' \
 }
 ```
 
+你可以在 [kaif Open API 文件](https://kaif.io/sdoc.jsp) 查詢所有可運用的 API。 
+
 ### scope 權限說明
 
 kaif 目前的 API 權限分為六個大項，如下：
