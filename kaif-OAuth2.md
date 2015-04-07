@@ -14,11 +14,16 @@ OAuth2 是標準的 API 授權的協定，如果你不熟悉 OAuth，建議你�
 GET https://kaif.io/oauth/authorize
 ```
 
-| aa | aa |
-| -- | -- |
-| aa | aa |
+參數說明：
 
-參數
+| 參數名           | 型別           | 說明
+| --------------- | ------------- | --------------
+| `client_id`     | string        | 必填，請查詢你註冊的應用程式裡的值
+| `response_type` | string        | 必填，值只能是 `code`
+| `scope`         | string        | 必填，權限都是小寫，以空白隔開，請見 scope 表
+| `state`         | string        | 必填，一個亂數產生的字串，再授權完後會原封不動傳回給應用程式。應用程式必須比對 `state` 值是否完全一樣
+| `redirect_uri`  | string        | 必填，授權完後，kaif 會導回這個網址，此網址的開頭必須與 `callbackUri` 一致
+
 
 
 
