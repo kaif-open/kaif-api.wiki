@@ -67,10 +67,12 @@ POST https://kaif.io/oauth/access-token
 下面是一個完整的範列：
 
 ```
-curl -H 'Content-Type: www-url-form-encoded'
-     -XPOST 'https://kaif.io/oauth/access-token'
-     -d 'client-id='
-
+curl -XPOST 'https://kaif.io/oauth/access-token' \
+     -d 'client_id=b2cabbaedc6a45ae' \
+     -d 'client_secret=2a9a02e3501b4504b15b31158ed70ef0' \
+     -d 'redirect_uri=https%3A%2F%2Fexample.com%2Fcallback' \
+     -d 'grant_type=authorization_code' \
+     -d 'code=AstdFjPc5p2l2z87..............RZo'
 ```
 
 如果一切正常，你會收到一個 json 結果：
