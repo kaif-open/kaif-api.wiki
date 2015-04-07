@@ -4,7 +4,7 @@ OAuth2 是標準的 API 授權的協定，如果你不熟悉 OAuth，建議你�
 
 在開始進行前，請開發者先到 [開發者應用程式](https://kaif.io/developer/client-app) 先註冊一個應用程式。每個註冊的應用程式都有一對 `client_id` 和 `client_secret`，請勿洩露 `client_secret` 值給別人。
 
-在申請應用程式時，有一個欄位是 `callback_uri`，這個是用來驗證隨後流程中的 `redirect_uri` 的值，簡單來說就是 `redirect_uri` 的前半段必須與 callbackUrl 相同。更詳細的規則請見 [callback_uri 與 redirect_uri 驗證規則][2]
+在申請應用程式時，有一個欄位是 `callback_uri`，這個是用來驗證隨後流程中的 `redirect_uri` 的值，簡單來說就是 `redirect_uri` 的前半段必須與 callback_uri 相同。更詳細的規則請見 [callback_uri 與 redirect_uri 驗證規則][2]
 
 
 ### Access token 取得步驟
