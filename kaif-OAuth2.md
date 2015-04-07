@@ -130,7 +130,7 @@ kaif 目前的 API 權限分為六個大項，如下：
 * 在授權過程中，兩個步驟都需傳 `redirect_uri` 這個參數，這兩次傳送的值都要一樣
 * `redirect_uri` 的開頭必須與 `callback_uri` 相同
 
-比方說你的填為 `callback_uri`：`https://myapp.com/callback`，那麼你的 `redirect_uri` 可以是
+比方說你的 `callback_uri` 填為： `https://myapp.com/callback`，那麼你的 `redirect_uri` 可以是
 
 | redirect_uri    | 可行嗎？
 | --------------- | --------------
