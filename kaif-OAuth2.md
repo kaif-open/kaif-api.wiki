@@ -132,4 +132,4 @@ kaif 目前的 API 權限分為六個大項，如下：
 
 
 [1]: #scope-權限說明
-[2]: #callbackuri-與-redirect_uri-驗證規則
+[2]: #callback_uri-與-redirect_uri-驗證規則
