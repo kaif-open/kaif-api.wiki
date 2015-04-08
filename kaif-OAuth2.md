@@ -23,13 +23,13 @@ GET https://kaif.io/oauth/authorize
 | --------------- | ------------- | --------------
 | `client_id`     | string        | 必填，請查詢你註冊的應用程式裡的值
 | `response_type` | string        | 必填，值只能是 `code`
-| `scope`         | string        | 必填，權限都是小寫，以空白隔開，請見 [scope 權限說明][1]
+| `scope`         | string        | 必填，授權範圍都是小寫，以空白隔開，請見 [scope 授權範圍說明][1]
 | `state`         | string        | 必填，一個亂數產生的字串，再授權完後會原封不動傳回給應用程式。應用程式必須比對 `state` 值是否完全一樣
 | `redirect_uri`  | string        | 必填，授權完後，kaif 會導回這個網址，此網址的開頭必須與 `callback_uri` 一致
 
 > 注意: kaif 授權網頁需要新版的瀏覽器才能正常運作，官方建議不要使用 mobile 的 webview 來開啟授權網頁，因為大部份的 webview 功能都殘缺不全，尤其是 android。
 
-下面是一個範例，假設 redirect_uri 是 `https://example.com/callback` 並且要求所有的權限：
+下面是一個範例，假設 redirect_uri 是 `https://example.com/callback` 並且要求所有的授權範圍：
 
 ```
 https://kaif.io/oauth/authorize?client_id=b2cabbaedc6a45ae&scope=user%20feed%20public%20article%20debate%20vote&response_type=code&state=abcdefhijklm&redirect_uri=https%3A%2F%2Fexample.com%2Fcallback
@@ -85,7 +85,7 @@ curl -XPOST 'https://kaif.io/oauth/access-token' \
 }
 ```
 
-其中 `access_token` 就是最重要的結果，你的 app 要將此值安全的保存，之後呼叫 kaif API 時都會用到。而 `scope` 則是空白隔開的權限值，這個可能與你第一步傳的不一樣 (kaif server 會做一些判斷與清理)，你的應用程式應以此回傳值為準。
+其中 `access_token` 就是最重要的結果，你的 app 要將此值安全的保存，之後呼叫 kaif API 時都會用到。而 `scope` 則是空白隔開的授權範圍值，這個可能與你第一步傳的不一樣 (kaif server 會做一些判斷與清理)，你的應用程式應以此回傳值為準。
 
 ### 使用 access token 呼叫 kaif API
 
@@ -107,9 +107,9 @@ curl -H 'Authorization: Bearer 請填收到的access_token' \
 
 你可以在 [kaif Open API 文件](https://kaif.io/sdoc.jsp) 查詢所有可運用的 API。 
 
-### scope 權限說明
+### scope 授權範圍說明
 
-kaif 目前的 API 權限分為六個大項，如下：
+kaif 目前的 API 授權範圍分為六個大項，如下：
 
 | scope 名        | 說明
 | --------------- | --------------
@@ -120,7 +120,7 @@ kaif 目前的 API 權限分為六個大項，如下：
 | `user`          | 取得用戶個人資料
 | `debate`        | 參與討論的權限
 
-注意 kaif 的所有 API 都需要一個權限，即使該資料是公開的。所以不管如何，第一步授權時，你最少要填一個 scope，例如 `public`。如果要全部的權限就是 `public feed article vote user debate` 這個字串。
+注意 kaif 的所有 API 都需要一個授權範圍，即使該資料是公開的。所以不管如何，第一步授權時，你最少要填一個 scope，例如 `public`。如果要全部的範圍就是 `public feed article vote user debate` 這個字串。
 
 ### callback_uri 與 redirect_uri 驗證規則
 
@@ -148,5 +148,5 @@ kaif 目前的 API 權限分為六個大項，如下：
 | `myapp://abcd/def`       | `myapp://abcd/def/`
 
 
-[1]: #scope-權限說明
+[1]: #scope-授權範圍說明
 [2]: #callback_uri-與-redirect_uri-驗證規則
