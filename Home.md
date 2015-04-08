@@ -1,7 +1,8 @@
 # kaif Open API 開發指南
 
 ### 快速小抄
- 
+
+ * [kaif OAuth2 授權步驟](kaif OAuth2) 
  * OAuth2 授權網址 `https://kaif.io/oauth/authorize`
  * OAuth2 token 網址 `https://kaif.io/oauth/access-token`
  * OAuth2 所有的 scope=`public user feed article debate vote`
