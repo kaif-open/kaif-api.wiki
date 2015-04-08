@@ -7,7 +7,7 @@
  * OAuth2 token 網址 `https://kaif.io/oauth/access-token`
  * OAuth2 所有的 scope=`public user feed article debate vote`
  * `client_id` 與 `client_secret` 可在 [開發者應用程式](https://kaif.io/developer/client-app) 申請與查詢
- * API 的 baseUrl 是 `https://kaif.io/v1`
+ * API 的 base url 是 `https://kaif.io/v1`
  * 一個簡單測試用的 API 網址 (GET) `https://kaif.io/v1/echo/current-time`
 
 ### kaif API 串接流程
