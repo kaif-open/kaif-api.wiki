@@ -1,6 +1,6 @@
 # kaif OAuth2 授權步驟
 
-OAuth2 是標準的 API 授權的協定，如果你不熟悉 OAuth，建議你先讀一下[Yu-Cheng Chuang的 OAuth2 簡介](http://blog.yorkxin.org/posts/2013/09/30/oauth2-1-introduction)。
+OAuth2 是標準的 API 授權的協定，如果你不熟悉 OAuth，建議你先讀一下[Yu-Cheng Chuang的 OAuth2 簡介](http://blog.yorkxin.org/posts/2013/09/30/oauth2-1-introduction)。kaif 實作的 OAuth2 與規格有點不大一樣，原規格上的 *建議* 欄位，在 kaif 的實作裡都是 *必填* 欄位。
 
 在開始進行前，請開發者先到 [開發者應用程式](https://kaif.io/developer/client-app) 先註冊一個應用程式。每個註冊的應用程式都有一對 `client_id` 和 `client_secret`，請勿洩露 `client_secret` 值給別人。
 
