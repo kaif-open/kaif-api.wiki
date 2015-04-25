@@ -115,3 +115,21 @@ curl -H 'Authorization: Bearer --YOUR-ACCESS-TOKEN--' \
  * 下錯參數一般都是回應 status:400，跟權限有關的錯誤是 status:401 或 403。server 本身有問題則是 status:500
  * 依照 OAuth2 的規範，呼叫 API 時與授權有關的錯誤，會列在 response header 的 `WWW-Authenticate` 裡
  * **注意** 不是所有的錯誤都能夠好好的以 json `errors` 回傳，某些錯誤可能沒有內容，或是內容不是 json，錯誤訊息僅供除錯時參考。如果你要 parse 錯誤時的結果，請注意格式不會都是正確的。
+
+### API 使用注意事項
+
+#### 分享連結
+
+用戶分享連結時，API 不會直接拒絕重覆連結。為避免重覆的文章分享，建議建立文章前，先檢查該連結是不是被分享過了，你可以使用 API：
+
+```
+GET /v1/article/zone/{zone}/external-url?url=foo
+```
+
+取得已經分享該連結的文章 (最多三則)，如果查詢結果是已經分享過了，建議引導用戶到那些舊文章。
+
+另一個類似的 API 只檢查該連結有沒有分享過，如果你不需要文章可以用這個：
+
+```
+GET /v1/article/zone/{zone}/external-url/exist?url=foo
+```
