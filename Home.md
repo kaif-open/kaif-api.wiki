@@ -9,6 +9,7 @@
  * `client_id` 與 `client_secret` 可在 [開發者應用程式](https://kaif.io/developer/client-app) 申請與查詢
  * API 的 base url 是 `https://kaif.io/v1`
  * 一個簡單測試用的 API 網址 (GET) `https://kaif.io/v1/echo/current-time`
+ * [Android 範例程式源碼](https://github.com/kaif-open/kaif-android)
 
 ### kaif API 串接流程
 
@@ -133,3 +134,7 @@ GET /v1/article/zone/{zone}/external-url?url=foo
 ```
 GET /v1/article/zone/{zone}/external-url/exist?url=foo
 ```
+
+### 範例程式
+
+ kaif Open API 備有完整的 android 範例供實作參考，源碼在 [Android 範例程式源碼](https://github.com/kaif-open/kaif-android)
