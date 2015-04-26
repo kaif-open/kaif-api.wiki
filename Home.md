@@ -124,7 +124,7 @@ curl -H 'Authorization: Bearer --YOUR-ACCESS-TOKEN--' \
 用戶分享連結時，API 不會直接拒絕重覆連結。為避免重覆的文章分享，建議建立文章前，先檢查該連結是不是被分享過了，你可以使用 API：
 
 ```
-GET /v1/article/zone/{zone}/external-url?url=foo
+GET /v1/article/zone/{zone}/external-link?url=foo
 ```
 
 取得已經分享該連結的文章 (最多三則)，如果查詢結果是已經分享過了，建議引導用戶到那些舊文章。
@@ -132,7 +132,7 @@ GET /v1/article/zone/{zone}/external-url?url=foo
 另一個類似的 API 只檢查該連結有沒有分享過，如果你不需要文章可以用這個：
 
 ```
-GET /v1/article/zone/{zone}/external-url/exist?url=foo
+GET /v1/article/zone/{zone}/external-link/exist?url=foo
 ```
 
 ### 範例程式
