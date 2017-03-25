@@ -30,7 +30,7 @@
 
 ### OAuth2 授權步驟
 
- * 上面的開發者角度就是 OAuth2 授權的流程，請務必參照 [kaif OAuth2 授權步驟](kaif OAuth2) 的說明，一步步執行。
+ * 上面的開發者角度就是 OAuth2 授權的流程，請務必參照 [kaif OAuth2 授權步驟](kaif-OAuth2) 的說明，一步步執行。
 
 ### API 呼叫說明
 
