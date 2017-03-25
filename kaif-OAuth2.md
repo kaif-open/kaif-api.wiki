@@ -105,7 +105,7 @@ curl -H 'Authorization: Bearer 請填收到的access_token' \
 }
 ```
 
-你可以在 [kaif Open API 文件](https://kaif.io/sdoc.jsp) 查詢所有可運用的 API。 
+你可以在 [kaif Open API 文件](https://kaif.io/swagger-ui.html) 查詢所有可運用的 API。 
 
 ### scope 授權範圍說明
 
