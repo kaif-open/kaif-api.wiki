@@ -34,7 +34,7 @@
 
 ### API 呼叫說明
 
- * [API 文件](https://kaif.io/sdoc.jsp)
+ * [API 文件](https://kaif.io/swagger-ui.html)
  * 每項功能都有限定的 OAuth2 `scope`，例如操作文章相關的功能就需要 `article` scope。
  * 注意即使查詢的內容是公開的 (例如 kaif 首頁的熱門文章列表)，也需要授權 `scope`。公開的內容通常被歸類在 `public` scope。
 
